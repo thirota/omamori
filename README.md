@@ -11,6 +11,36 @@
 
 このプロジェクトは、自分自身が「今、本当に欲しいもの」を形にする試みです。  
 
+## 開発
+
+配信対象は `public/` ディレクトリです。ビルド工程はなく、Cloudflare Workers Static Assetsでは `wrangler.jsonc` の設定によりこのディレクトリを配信します。Workers Buildsのビルドコマンドは空欄、デプロイコマンドは `npx wrangler deploy` とします。
+
+ローカルの起動・テストとWranglerによる設定確認にはNode.js 22.12.0以上が必要です。また、ローカルの起動とテストにはPython 3が必要です。Python 3は標準HTTPサーバーの起動にのみ使用し、本番環境には必要ありません。依存関係をインストールします。
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+ローカルで表示を確認するには、次を実行して http://localhost:4173/ を開きます。
+
+```sh
+npm start
+```
+
+単体テストとE2Eテストは次のコマンドで実行できます。
+
+```sh
+npm run test:all
+```
+
+Wranglerの設定をドライランで確認するには、次を実行します。Workers Previewを作成するコマンドは `npx wrangler preview` です。`previews` は静的アセット専用のため空の設定とし、追加のBindingsやWorkerスクリプトはありません。`preview_urls` は各デプロイの `workers.dev` URLを有効化する別設定であり、Workers Previewの作成には不要なため指定していません。実際のCloudflare連携・デプロイはIssue #7で行います。
+
+```sh
+npx wrangler deploy --dry-run
+npx wrangler preview
+```
+
 ---
 
 ## ミッション
