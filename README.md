@@ -11,6 +11,15 @@
 
 このプロジェクトは、自分自身が「今、本当に欲しいもの」を形にする試みです。  
 
+## ミッション
+
+> 静かに、でも確かに。
+>
+> あなたのそばに、そっと寄り添う<br>
+> 小さなお守りのようなアプリを。
+
+---
+
 ## 開発
 
 配信対象は `public/` ディレクトリです。ビルド工程はなく、Cloudflare Workers Static Assetsでは `wrangler.jsonc` の設定によりこのディレクトリを配信します。Workers Buildsのビルドコマンドは空欄、デプロイコマンドは `npx wrangler deploy` とします。
@@ -34,21 +43,12 @@ npm start
 npm run test:all
 ```
 
-Wranglerの設定をドライランで確認するには、次を実行します。Workers Previewを作成するコマンドは `npx wrangler preview` です。`previews` は静的アセット専用のため空の設定とし、追加のBindingsやWorkerスクリプトはありません。`preview_urls` は各デプロイの `workers.dev` URLを有効化する別設定であり、Workers Previewの作成には不要なため指定していません。実際のCloudflare連携・デプロイはIssue #7で行います。
+Wranglerの設定をドライランで確認するには、次を実行します。Workers Previewを作成するコマンドは `npx wrangler preview` です。`previews` は静的アセット専用のため空の設定とし、追加のBindingsやWorkerスクリプトはありません。`preview_urls` は各デプロイの `workers.dev` URLを有効化する別設定であり、Workers Previewの作成には不要なため指定していません。Cloudflare連携、プレビュー、本番自動デプロイはIssue #7で実施・検証済みです（[実施結果・完了報告](https://github.com/thirota/omamori/issues/7#issuecomment-7433944758)）。
 
 ```sh
 npx wrangler deploy --dry-run
 npx wrangler preview
 ```
-
----
-
-## ミッション
-
-> 静かに、でも確かに。
->
-> あなたのそばに、そっと寄り添う  
-> 小さなお守りのようなアプリを。
 
 ---
 
