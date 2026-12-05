@@ -1,5 +1,7 @@
 # Omamori
 
+[![Test](https://github.com/thirota/omamori/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/thirota/omamori/actions/workflows/test.yml)
+
 日々の不安とともに生きるすべての人へ、静かな安心を。
 
 ---
