@@ -15,7 +15,7 @@
 
 配信対象は `public/` ディレクトリです。ビルド工程はなく、Cloudflare Workers Static Assetsでは `wrangler.jsonc` の設定によりこのディレクトリを配信します。Workers Buildsのビルドコマンドは空欄、デプロイコマンドは `npx wrangler deploy` とします。
 
-ローカルの起動とテストにはNode.js 22以上とPython 3が必要です。Python 3は標準HTTPサーバーの起動にのみ使用し、本番環境には必要ありません。依存関係をインストールします。
+ローカルの起動・テストとWranglerによる設定確認にはNode.js 22.12.0以上が必要です。また、ローカルの起動とテストにはPython 3が必要です。Python 3は標準HTTPサーバーの起動にのみ使用し、本番環境には必要ありません。依存関係をインストールします。
 
 ```sh
 npm ci
