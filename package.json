@@ -9,6 +9,7 @@
     "test:all": "npm test && npm run test:e2e"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "wrangler": "4.171.0"
   }
 }

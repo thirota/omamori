@@ -13,7 +13,7 @@
 
 ## 開発
 
-配信対象は `public/` ディレクトリです。ビルド工程はなく、Cloudflare Pagesではこのディレクトリを公開ディレクトリに指定します。
+配信対象は `public/` ディレクトリです。ビルド工程はなく、Cloudflare Workers Static Assetsでは `wrangler.jsonc` の設定によりこのディレクトリを配信します。Workers Buildsのビルドコマンドは空欄、デプロイコマンドは `npx wrangler deploy` とします。
 
 ローカルの起動とテストにはNode.js 22以上とPython 3が必要です。Python 3は標準HTTPサーバーの起動にのみ使用し、本番環境には必要ありません。依存関係をインストールします。
 
@@ -32,6 +32,12 @@ npm start
 
 ```sh
 npm run test:all
+```
+
+Wranglerの設定をドライランで確認するには、次を実行します。実際のCloudflare連携・デプロイはIssue #7で行います。
+
+```sh
+npx wrangler deploy --dry-run
 ```
 
 ---
