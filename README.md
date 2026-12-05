@@ -34,10 +34,11 @@ npm start
 npm run test:all
 ```
 
-Wranglerの設定をドライランで確認するには、次を実行します。実際のCloudflare連携・デプロイはIssue #7で行います。
+Wranglerの設定をドライランで確認するには、次を実行します。Workers Previewを作成するコマンドは `npx wrangler preview` です。`previews` は静的アセット専用のため空の設定とし、追加のBindingsやWorkerスクリプトはありません。`preview_urls` は各デプロイの `workers.dev` URLを有効化する別設定であり、Workers Previewの作成には不要なため指定していません。実際のCloudflare連携・デプロイはIssue #7で行います。
 
 ```sh
 npx wrangler deploy --dry-run
+npx wrangler preview
 ```
 
 ---
