@@ -16,7 +16,21 @@ main {
   text-align: center;
 }
 
+blockquote {
+  margin: 0;
+}
+
 h1 {
-  font-size: clamp(2rem, 10vw, 4rem);
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
   font-weight: 500;
+  line-height: 1.6;
+}
+
+p {
+  line-height: 1.8;
+}
+
+a {
+  color: #355a58;
+  overflow-wrap: anywhere;
 }
