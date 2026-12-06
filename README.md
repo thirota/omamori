@@ -1,4 +1,4 @@
-# Omamori
+# <img src="public/favicon.svg" width="32" height="32" alt=""> Omamori
 
 [![Test](https://github.com/thirota/omamori/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/thirota/omamori/actions/workflows/test.yml)
 
