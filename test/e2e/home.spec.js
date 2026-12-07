@@ -5,6 +5,22 @@ test('スマートフォンに固定の言葉と出典を表示する', async ({
   await page.goto('/');
 
   await expect(page).toHaveTitle('Omamori');
+  const brand = page.locator('header.brand');
+  const logo = brand.locator('img');
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute('src', './favicon.svg');
+  await expect(logo).toHaveAttribute('alt', '');
+  await expect(logo).toHaveAttribute('aria-hidden', 'true');
+  await expect(brand.getByText('Omamori')).toBeVisible();
+  const brandBox = await brand.boundingBox();
+  const logoBox = await logo.boundingBox();
+  const mainBox = await page.locator('main').boundingBox();
+  const footerBox = await page.locator('footer').boundingBox();
+  expect(logoBox.width).toBe(48);
+  expect(logoBox.height).toBe(48);
+  expect(logoBox.x + logoBox.width / 2).toBeCloseTo(160, 0);
+  expect(brandBox.y + brandBox.height).toBeLessThanOrEqual(mainBox.y);
+  expect(mainBox.y + mainBox.height).toBeLessThanOrEqual(footerBox.y);
   await expect(page.getByRole('heading', { name: '頑張りすぎないでください。' })).toBeVisible();
   await expect(page.getByText('谷川浩司（将棋・十七世名人）')).toBeVisible();
   const source = page.getByRole('link', { name: '東日本大震災の被災地へ寄せたメッセージ' });
@@ -16,9 +32,8 @@ test('スマートフォンに固定の言葉と出典を表示する', async ({
   expect(aboutLinkBox.height).toBeGreaterThanOrEqual(44);
   expect(aboutLinkBox.y + aboutLinkBox.height).toBeLessThanOrEqual(568);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  const main = await page.locator('main').boundingBox();
-  expect(main.y).toBeGreaterThanOrEqual(0);
-  expect(main.y + main.height).toBeLessThanOrEqual(568);
+  expect(mainBox.y).toBeGreaterThanOrEqual(0);
+  expect(mainBox.y + mainBox.height).toBeLessThanOrEqual(568);
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', './favicon.svg');
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', './apple-touch-icon.png');
 
