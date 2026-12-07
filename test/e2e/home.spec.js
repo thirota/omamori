@@ -10,6 +10,11 @@ test('スマートフォンに固定の言葉と出典を表示する', async ({
   const source = page.getByRole('link', { name: '東日本大震災の被災地へ寄せたメッセージ' });
   await expect(source).toBeVisible();
   await expect(source).toHaveAttribute('href', 'https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml');
+  const aboutLink = page.getByRole('link', { name: 'このアプリについて' });
+  await expect(aboutLink).toBeVisible();
+  const aboutLinkBox = await aboutLink.boundingBox();
+  expect(aboutLinkBox.height).toBeGreaterThanOrEqual(44);
+  expect(aboutLinkBox.y + aboutLinkBox.height).toBeLessThanOrEqual(568);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   const main = await page.locator('main').boundingBox();
   expect(main.y).toBeGreaterThanOrEqual(0);
@@ -28,4 +33,25 @@ test('スマートフォンに固定の言葉と出典を表示する', async ({
   const iconBody = await iconResponse.body();
   expect(iconBody.readUInt32BE(16)).toBe(180);
   expect(iconBody.readUInt32BE(20)).toBe(180);
+});
+
+test('このアプリについてを表示し、トップページに戻れる', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'このアプリについて' }).click();
+
+  await expect(page).toHaveURL(/\/about\.html$/);
+  await expect(page).toHaveTitle('このアプリについて | Omamori');
+  await expect(page.getByRole('heading', { name: 'このアプリについて' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Omamori' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ご利用にあたって' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'プライバシー' })).toBeVisible();
+  await expect(page.getByText('本アプリの配信にはCloudflareを利用しています。')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'オープンソース' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'GitHubリポジトリ' })).toHaveAttribute('href', 'https://github.com/thirota/omamori');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+  await page.getByRole('link', { name: 'トップページへ戻る' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { name: '頑張りすぎないでください。' })).toBeVisible();
 });
