@@ -46,6 +46,7 @@ test('このアプリについてを表示し、トップページに戻れる',
   await expect(page.getByRole('heading', { name: 'Omamori' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'ご利用にあたって' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'プライバシー' })).toBeVisible();
+  await expect(page.getByText('本アプリの配信にはCloudflareを利用しています。')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'オープンソース' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'GitHubリポジトリ' })).toHaveAttribute('href', 'https://github.com/thirota/omamori');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
