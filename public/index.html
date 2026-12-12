@@ -15,12 +15,26 @@
       <span>Omamori</span>
     </header>
     <main>
-      <blockquote cite="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml">
-        <h1>頑張りすぎないでください。</h1>
-      </blockquote>
-      <p id="author">谷川浩司（将棋・十七世名人）</p>
-      <p><a id="source" href="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml">東日本大震災の被災地へ寄せたメッセージ</a></p>
-      <button id="next-word" type="button" hidden>別の言葉</button>
+      <div id="word-screen">
+        <blockquote cite="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml">
+          <h1>頑張りすぎないでください。</h1>
+        </blockquote>
+        <p id="author">谷川浩司（将棋・十七世名人）</p>
+        <p><a id="source" href="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml">東日本大震災の被災地へ寄せたメッセージ</a></p>
+        <div class="word-actions">
+          <button id="next-word" type="button" hidden>別の言葉</button>
+          <button id="start-breathing" type="button" hidden>呼吸を整える</button>
+        </div>
+      </div>
+      <div id="breathing-screen" hidden>
+        <div class="breathing-circle">
+          <div class="breathing-circle-shape" aria-hidden="true"></div>
+          <span id="breathing-phase" aria-live="polite">吐いて</span>
+        </div>
+        <p>無理に合わせず、ご自身のペースで呼吸してください。</p>
+        <button id="end-breathing" type="button">おわる</button>
+        <p>不快感があれば中止してください。</p>
+      </div>
     </main>
     <footer>
       <a href="./about.html">このアプリについて</a>
