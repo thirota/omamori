@@ -22,6 +22,10 @@
 
 ---
 
+## 現在の機能
+
+[言葉のお守り](https://omamori.thiro.workers.dev)では、収録された8件の言葉から、起動時にランダムにひとつ表示します。「別の言葉」ボタンで、直前とは異なる言葉に切り替えられます。
+
 ## 開発
 
 配信対象は `public/` ディレクトリです。ビルド工程はなく、Cloudflare Workers Static Assetsでは `wrangler.jsonc` の設定によりこのディレクトリを配信します。Workers Buildsのビルドコマンドは空欄、デプロイコマンドは `npx wrangler deploy` とします。
