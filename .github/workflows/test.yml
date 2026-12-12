@@ -3,7 +3,13 @@ name: Test
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'AGENTS.md'
+      - 'README.md'
   pull_request:
+    paths-ignore:
+      - 'AGENTS.md'
+      - 'README.md'
 
 permissions:
   contents: read
