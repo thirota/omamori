@@ -90,3 +90,14 @@ a {
   color: #355a58;
   overflow-wrap: anywhere;
 }
+
+button {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid #355a58;
+  border-radius: 0.5rem;
+  color: #355a58;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}

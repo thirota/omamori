@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { words } from '../../public/words.js';
 
-test('スマートフォンに固定の言葉と出典を表示する', async ({ page }) => {
+test('スマートフォンに言葉と出典を表示する', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => { Math.random = () => 0; });
   await page.goto('/');
 
   await expect(page).toHaveTitle('Omamori');
@@ -52,6 +54,7 @@ test('スマートフォンに固定の言葉と出典を表示する', async ({
 
 test('このアプリについてを表示し、トップページに戻れる', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => { Math.random = () => 0; });
   await page.goto('/');
   await page.getByRole('link', { name: 'このアプリについて' }).click();
 
@@ -59,6 +62,7 @@ test('このアプリについてを表示し、トップページに戻れる',
   await expect(page).toHaveTitle('このアプリについて | Omamori');
   await expect(page.getByRole('heading', { name: 'このアプリについて' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Omamori' })).toBeVisible();
+  await expect(page.getByText('外国語作品の日本語は、Omamoriによる独自の翻訳・意訳です。')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'ご利用にあたって' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'プライバシー' })).toBeVisible();
   await expect(page.getByText('本アプリの配信にはCloudflareを利用しています。')).toBeVisible();
@@ -69,4 +73,48 @@ test('このアプリについてを表示し、トップページに戻れる',
   await page.getByRole('link', { name: 'トップページへ戻る' }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: '頑張りすぎないでください。' })).toBeVisible();
+});
+
+test('全ての言葉を切り替え、出典とモバイル表示を維持する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => { Math.random = () => 0; });
+  await page.goto('/');
+
+  const button = page.getByRole('button', { name: '別の言葉' });
+  for (let i = 0; i < words.length; i++) {
+    if (i > 0) {
+      await page.evaluate((random) => { Math.random = () => random; }, (i - 0.5) / (words.length - 1));
+      await button.click();
+    }
+    const word = words[i];
+    await expect(page.locator('blockquote h1')).toHaveText(word.text);
+    await expect(page.locator('#author')).toHaveText(word.author);
+    await expect(page.locator('#source')).toHaveText(word.source);
+    await expect(page.locator('#source')).toHaveAttribute('href', word.url);
+    await expect(page.locator('blockquote')).toHaveAttribute('cite', word.url);
+    await expect(button).toBeVisible();
+    await page.locator('#source').click({ trial: true });
+    const sourceBox = await page.locator('#source').boundingBox();
+    const buttonBox = await button.boundingBox();
+    const mainBox = await page.locator('main').boundingBox();
+    const footerBox = await page.locator('footer').boundingBox();
+    expect(buttonBox.height).toBeGreaterThanOrEqual(44);
+    expect(sourceBox.y + sourceBox.height).toBeLessThanOrEqual(buttonBox.y);
+    expect(mainBox.y + mainBox.height).toBeLessThanOrEqual(footerBox.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
+
+test('起動時に全ての言葉を選択できる', async ({ page }) => {
+  await page.addInitScript(() => {
+    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / 8;
+  });
+  for (let i = 0; i < words.length; i++) {
+    await page.goto(`/?index=${i}`);
+    await expect(page.locator('blockquote h1')).toHaveText(words[i].text);
+    await expect(page.locator('#author')).toHaveText(words[i].author);
+    await expect(page.locator('#source')).toHaveText(words[i].source);
+    await expect(page.locator('#source')).toHaveAttribute('href', words[i].url);
+    await expect(page.locator('blockquote')).toHaveAttribute('cite', words[i].url);
+  }
 });
