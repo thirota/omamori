@@ -44,11 +44,19 @@
       h1 { font-size: 16px; margin: 12px 0 0; }
       p { font-size: 14px; margin: 0; }
       label { display: inline-block; padding: 10px; }
-      .status-bar-background[hidden] { display: none; }
+
+      /* 起動モードの判定から独立させ、前回と同じ固定背景を手動で比較する。 */
+      .comparison-strip {
+        position: fixed;
+        inset: 0 0 auto;
+        height: 12px;
+        background: var(--page-background);
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
-    <div class="status-bar-background" aria-hidden="true"></div>
+    <div class="comparison-strip" hidden aria-hidden="true"></div>
     <main>
       <div class="sample"><span>上端 20px</span><img src="./favicon.svg" width="48" height="48" alt="ロゴ"></div>
       <div class="sample"><span>上端 100px</span><img src="./favicon.svg" width="48" height="48" alt="ロゴ"></div>
@@ -56,20 +64,22 @@
       <div class="sample"><span>下部</span><img src="./favicon.svg" width="48" height="48" alt="ロゴ"></div>
       <section>
         <h1>ロゴと四角の上辺を比較</h1>
-        <p id="mode"></p>
+        <p><output>固定背景：オフ</output></p>
         <label><input type="checkbox"> 上端の固定背景を表示</label>
       </section>
     </main>
     <script>
-      const strip = document.querySelector('.status-bar-background');
+      const strip = document.querySelector('.comparison-strip');
       const toggle = document.querySelector('input');
-      const standalone = matchMedia('(display-mode: standalone)').matches;
-      document.querySelector('#mode').textContent = standalone ? 'スタンドアロン表示' : '通常表示';
-      toggle.checked = getComputedStyle(strip).display !== 'none';
-      toggle.disabled = !toggle.checked;
-      toggle.addEventListener('change', () => {
+      const indicator = document.querySelector('output');
+
+      function updateBackground() {
         strip.hidden = !toggle.checked;
-      });
+        indicator.value = toggle.checked ? '固定背景：オン' : '固定背景：オフ';
+      }
+
+      toggle.addEventListener('change', updateBackground);
+      window.addEventListener('pageshow', updateBackground);
     </script>
   </body>
 </html>
