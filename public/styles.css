@@ -16,7 +16,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
-  padding: 1.25rem 1rem 0;
+  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1rem 0;
   color: #344d5b;
 }
 

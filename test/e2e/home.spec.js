@@ -7,6 +7,7 @@ test('スマートフォンに言葉と出典を表示する', async ({ page }) 
   await page.goto('/');
 
   await expect(page).toHaveTitle('Omamori');
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/);
   const brand = page.locator('header.brand');
   const logo = brand.locator('img');
   await expect(logo).toBeVisible();
