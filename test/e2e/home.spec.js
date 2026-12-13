@@ -1,6 +1,20 @@
 import { expect, test } from '@playwright/test';
 import { words } from '../../public/words.js';
 
+test('通常表示でもロゴの上余白にページと同色の背景を固定する', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+
+  const strip = page.locator('.status-bar-background');
+  const background = await page.locator('html').evaluate(element => getComputedStyle(element).backgroundColor);
+  await expect(strip).toHaveCSS('background-color', background);
+  await expect(strip).toHaveCSS('position', 'fixed');
+  await expect(strip).toHaveCSS('pointer-events', 'none');
+  await expect(strip).toHaveAttribute('aria-hidden', 'true');
+  expect(await strip.boundingBox()).toEqual({ x: 0, y: 0, width: 375, height: 12 });
+  expect((await page.locator('.brand img').boundingBox()).y).toBe(20);
+});
+
 test('スマートフォンに言葉と出典を表示する', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.addInitScript(() => { Math.random = () => 0; });

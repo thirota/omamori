@@ -1,6 +1,7 @@
 :root {
   color: #263238;
-  background: #f5f7f6;
+  --page-background: #f5f7f6;
+  background: var(--page-background);
   font-family: system-ui, sans-serif;
 }
 
@@ -9,6 +10,16 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
+}
+
+/* iOS のホーム画面起動時にロゴ上部がぼやけるのを防ぐ。
+   standalone と判定されない場合もあるため、起動モードに依存させない。 */
+.status-bar-background {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 12px;
+  background: var(--page-background);
+  pointer-events: none;
 }
 
 .brand {
