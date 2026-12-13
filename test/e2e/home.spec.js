@@ -62,8 +62,20 @@ test('このアプリについてを表示し、トップページに戻れる',
   await expect(page).toHaveTitle('このアプリについて | Omamori');
   await expect(page.getByRole('heading', { name: 'このアプリについて' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Omamori' })).toBeVisible();
-  await expect(page.getByText('外国語作品の日本語は、Omamoriによる独自の翻訳・意訳です。')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'ご利用にあたって' })).toBeVisible();
+  const translationSection = page.locator('section').filter({ has: page.getByRole('heading', { name: '言葉の出典と翻訳' }) });
+  await expect(translationSection.getByText('言葉の出典は、それぞれの言葉とともに表示しています。')).toBeVisible();
+  await expect(translationSection.getByText('外国語作品の日本語は、Omamoriによる独自の翻訳・意訳です。')).toBeVisible();
+  await expect(page.locator('main section h2')).toHaveText([
+    'Omamori',
+    'ご利用にあたって',
+    '言葉の出典と翻訳',
+    '呼吸ガイドの参考資料',
+    'プライバシー',
+    'オープンソース',
+  ]);
+  await expect(page.getByRole('link', { name: '厚生労働省「腹式呼吸をくりかえす」' })).toHaveAttribute('href', 'https://www.mhlw.go.jp/kokoro/youth/stress/self/self_03.html');
+  await expect(page.locator('a[href="https://www.mhlw.go.jp/content/11920000/stress_coping.pdf#page=15"]')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'プライバシー' })).toBeVisible();
   await expect(page.getByText('本アプリの配信にはCloudflareを利用しています。')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'オープンソース' })).toBeVisible();
