@@ -7,7 +7,7 @@ test('スマートフォンに言葉と出典を表示する', async ({ page }) 
   await page.goto('/');
 
   await expect(page).toHaveTitle('Omamori');
-  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/);
+  await expect(page.locator('.status-bar-background')).toBeHidden();
   const brand = page.locator('header.brand');
   const logo = brand.locator('img');
   await expect(logo).toBeVisible();
@@ -19,6 +19,7 @@ test('スマートフォンに言葉と出典を表示する', async ({ page }) 
   const logoBox = await logo.boundingBox();
   const mainBox = await page.locator('main').boundingBox();
   const footerBox = await page.locator('footer').boundingBox();
+  expect(logoBox.y).toBe(20);
   expect(logoBox.width).toBe(48);
   expect(logoBox.height).toBe(48);
   expect(logoBox.x + logoBox.width / 2).toBeCloseTo(160, 0);

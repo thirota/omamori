@@ -1,6 +1,7 @@
 :root {
   color: #263238;
-  background: #f5f7f6;
+  --page-background: #f5f7f6;
+  background: var(--page-background);
   font-family: system-ui, sans-serif;
 }
 
@@ -11,12 +12,31 @@ body {
   flex-direction: column;
 }
 
+.status-bar-background {
+  display: none;
+}
+
+/* iOS のホーム画面起動時に、WebKit が上端の背景色を取得できるようにする。 */
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    .status-bar-background {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      /* 背景色の判定に必要な 10px を超え、ロゴの上余白に収まる高さ */
+      height: 12px;
+      background: var(--page-background);
+      pointer-events: none;
+    }
+  }
+}
+
 .brand {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.25rem;
-  padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1rem 0;
+  padding: 1.25rem 1rem 0;
   color: #344d5b;
 }
 
