@@ -42,7 +42,7 @@ test('収録する言葉と出典が対応している', () => {
     {
       url: 'https://www.gutenberg.org/cache/epub/7421/pg7421-images.html',
       ja: { text: '進路を決めるのは、風ではなく、帆の張り方である。', author: 'エラ・ウィーラー・ウィルコックス（米国の詩人）', source: '『The Winds of Fate（運命の風）』' },
-      en: { text: '’Tis the set of the sails, and not the gales, which tells us the way to go.', author: 'Ella Wheeler Wilcox (American poet)', source: '“The Winds of Fate”' },
+      en: { text: '’Tis the set of the sails and not the gales that tell them the way to go.', author: 'Ella Wheeler Wilcox (American poet)', source: '“The Winds of Fate”' },
     },
   ]);
 });

@@ -98,7 +98,7 @@ export const words = [
       source: '『The Winds of Fate（運命の風）』',
     },
     en: {
-      text: '’Tis the set of the sails, and not the gales, which tells us the way to go.',
+      text: '’Tis the set of the sails and not the gales that tell them the way to go.',
       author: 'Ella Wheeler Wilcox (American poet)',
       source: '“The Winds of Fate”',
     },
