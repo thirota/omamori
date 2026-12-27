@@ -11,17 +11,19 @@ const startBreathing = document.querySelector('#start-breathing');
 const endBreathing = document.querySelector('#end-breathing');
 const breathingPhase = document.querySelector('#breathing-phase');
 const footer = document.querySelector('footer');
+const language = document.documentElement.lang;
+const [exhale, inhale] = language === 'ja' ? ['吐いて', '吸って'] : ['Breathe out', 'Breathe in'];
 let currentIndex = -1;
 let breathingTimer;
 
 function showNextWord() {
   currentIndex = selectWordIndex(currentIndex);
-  const word = words[currentIndex];
+  const { url, [language]: word } = words[currentIndex];
   text.textContent = word.text;
   author.textContent = word.author;
   source.textContent = word.source;
-  source.href = word.url;
-  quote.cite = word.url;
+  source.href = url;
+  quote.cite = url;
 }
 
 button.addEventListener('click', showNextWord);
@@ -38,7 +40,7 @@ startBreathing.addEventListener('click', () => {
   const startedAt = performance.now();
   wordScreen.hidden = true;
   footer.hidden = true;
-  breathingPhase.textContent = '吐いて';
+  breathingPhase.textContent = exhale;
   breathingScreen.hidden = false;
   endBreathing.focus();
 
@@ -49,7 +51,7 @@ startBreathing.addEventListener('click', () => {
       return;
     }
     const cycleElapsed = elapsed % 10000;
-    breathingPhase.textContent = cycleElapsed < 6000 ? '吐いて' : '吸って';
+    breathingPhase.textContent = cycleElapsed < 6000 ? exhale : inhale;
     const nextPhase = cycleElapsed < 6000 ? 6000 : 10000;
     breathingTimer = setTimeout(updateBreathing, nextPhase - cycleElapsed);
   }

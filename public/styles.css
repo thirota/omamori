@@ -155,3 +155,9 @@ button {
     animation: none;
   }
 }
+
+/* language.js が決めた表示言語と異なる文言を隠す。 */
+:root[lang="ja"] body [lang="en"],
+:root[lang="en"] body [lang="ja"] {
+  display: none;
+}

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Omamori</title>
+    <script src="./language.js"></script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <link rel="stylesheet" href="./styles.css">
@@ -18,13 +19,13 @@
     <main>
       <div id="word-screen">
         <blockquote cite="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml">
-          <h1>頑張りすぎないでください。</h1>
+          <h1><span lang="ja">頑張りすぎないでください。</span><span lang="en">Please don’t push yourself too hard.</span></h1>
         </blockquote>
-        <p id="author">谷川浩司（将棋・十七世名人）</p>
-        <p><a id="source" href="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml">東日本大震災の被災地へ寄せたメッセージ</a></p>
+        <p id="author"><span lang="ja">谷川浩司（将棋・十七世名人）</span><span lang="en">Koji Tanigawa (shogi player, 17th Lifetime Meijin)</span></p>
+        <p><a id="source" href="https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml"><span lang="ja">東日本大震災の被災地へ寄せたメッセージ</span><span lang="en">Message to areas hit by the Great East Japan Earthquake (in Japanese)</span></a></p>
         <div class="word-actions">
-          <button id="next-word" type="button" hidden>別の言葉</button>
-          <button id="start-breathing" type="button" hidden>呼吸を整える</button>
+          <button id="next-word" type="button" hidden><span lang="ja">別の言葉</span><span lang="en">Another quote</span></button>
+          <button id="start-breathing" type="button" hidden><span lang="ja">呼吸を整える</span><span lang="en">Take a breath</span></button>
         </div>
       </div>
       <div id="breathing-screen" hidden>
@@ -32,13 +33,13 @@
           <div class="breathing-circle-shape" aria-hidden="true"></div>
           <span id="breathing-phase" aria-live="polite">吐いて</span>
         </div>
-        <p>無理に合わせず、ご自身のペースで呼吸してください。</p>
-        <button id="end-breathing" type="button">おわる</button>
-        <p>不快感があれば中止してください。</p>
+        <p><span lang="ja">無理に合わせず、ご自身のペースで呼吸してください。</span><span lang="en">There’s no need to keep up. Breathe at your own pace.</span></p>
+        <button id="end-breathing" type="button"><span lang="ja">おわる</span><span lang="en">Finish</span></button>
+        <p><span lang="ja">不快感があれば中止してください。</span><span lang="en">Stop if you feel any discomfort.</span></p>
       </div>
     </main>
     <footer>
-      <a href="./about.html">このアプリについて</a>
+      <a href="./about.html"><span lang="ja">このアプリについて</span><span lang="en">About this app</span></a>
     </footer>
   </body>
 </html>
