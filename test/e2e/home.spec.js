@@ -80,7 +80,7 @@ test('このアプリについてを表示し、トップページに戻れる',
   const translationSection = page.locator('section').filter({ has: page.getByRole('heading', { name: '言葉の出典と翻訳' }) });
   await expect(translationSection.getByText('言葉の出典は、それぞれの言葉とともに表示しています。')).toBeVisible();
   await expect(translationSection.getByText('外国語作品の日本語は、Omamoriによる独自の翻訳・意訳です。')).toBeVisible();
-  await expect(page.locator('main section h2')).toHaveText([
+  await expect(page.locator('main section h2:visible')).toHaveText([
     'Omamori',
     'ご利用にあたって',
     '言葉の出典と翻訳',
@@ -89,7 +89,7 @@ test('このアプリについてを表示し、トップページに戻れる',
     'オープンソース',
   ]);
   await expect(page.getByRole('link', { name: '厚生労働省「腹式呼吸をくりかえす」' })).toHaveAttribute('href', 'https://www.mhlw.go.jp/kokoro/youth/stress/self/self_03.html');
-  await expect(page.locator('a[href="https://www.mhlw.go.jp/content/11920000/stress_coping.pdf#page=15"]')).toBeVisible();
+  await expect(page.getByRole('link', { name: /国立成育医療研究センター/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'プライバシー' })).toBeVisible();
   await expect(page.getByText('本アプリの配信にはCloudflareを利用しています。')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'オープンソース' })).toBeVisible();
@@ -113,9 +113,9 @@ test('全ての言葉を切り替え、出典とモバイル表示を維持す�
       await button.click();
     }
     const word = words[i];
-    await expect(page.locator('blockquote h1')).toHaveText(word.text);
-    await expect(page.locator('#author')).toHaveText(word.author);
-    await expect(page.locator('#source')).toHaveText(word.source);
+    await expect(page.locator('blockquote h1')).toHaveText(word.ja.text);
+    await expect(page.locator('#author')).toHaveText(word.ja.author);
+    await expect(page.locator('#source')).toHaveText(word.ja.source);
     await expect(page.locator('#source')).toHaveAttribute('href', word.url);
     await expect(page.locator('blockquote')).toHaveAttribute('cite', word.url);
     await expect(button).toBeVisible();
@@ -137,9 +137,9 @@ test('起動時に全ての言葉を選択できる', async ({ page }) => {
   });
   for (let i = 0; i < words.length; i++) {
     await page.goto(`/?index=${i}`);
-    await expect(page.locator('blockquote h1')).toHaveText(words[i].text);
-    await expect(page.locator('#author')).toHaveText(words[i].author);
-    await expect(page.locator('#source')).toHaveText(words[i].source);
+    await expect(page.locator('blockquote h1')).toHaveText(words[i].ja.text);
+    await expect(page.locator('#author')).toHaveText(words[i].ja.author);
+    await expect(page.locator('#source')).toHaveText(words[i].ja.source);
     await expect(page.locator('#source')).toHaveAttribute('href', words[i].url);
     await expect(page.locator('blockquote')).toHaveAttribute('cite', words[i].url);
   }
