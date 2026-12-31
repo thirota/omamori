@@ -103,6 +103,19 @@ export const words = [
       source: '“The Winds of Fate”',
     },
   },
+  {
+    url: 'https://www.biblehub.com/text/matthew/6-34.htm',
+    ja: {
+      text: '明日のことを思い煩うな。',
+      author: 'イエス・キリスト',
+      source: '『新約聖書』マタイによる福音書6章34節',
+    },
+    en: {
+      text: 'Do not worry about tomorrow.',
+      author: 'Jesus Christ',
+      source: 'New Testament, Matthew 6:34',
+    },
+  },
 ];
 
 export function selectWordIndex(currentIndex = -1, random = Math.random) {
