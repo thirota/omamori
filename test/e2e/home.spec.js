@@ -132,9 +132,9 @@ test('全ての言葉を切り替え、出典とモバイル表示を維持す�
 });
 
 test('起動時に全ての言葉を選択できる', async ({ page }) => {
-  await page.addInitScript(() => {
-    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / 8;
-  });
+  await page.addInitScript((count) => {
+    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / count;
+  }, words.length);
   for (let i = 0; i < words.length; i++) {
     await page.goto(`/?index=${i}`);
     await expect(page.locator('blockquote h1')).toHaveText(words[i].ja.text);
