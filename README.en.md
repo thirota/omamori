@@ -33,7 +33,7 @@ Displays in Japanese or English based on your browser's language settings (defau
 
 Delivers words that gently stay close to your heart.
 
-Displays one quote at random on startup from a collection of 8 quotes. You can switch to a different quote from the previous one using the "Another quote" button.
+Displays one quote at random on startup from a collection of quotes. You can switch to a different quote from the previous one using the "Another quote" button.
 
 ### Breathing Omamori
 

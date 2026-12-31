@@ -6,9 +6,9 @@ test.use({ locale: 'en-US', viewport: { width: 320, height: 568 } });
 const japanese = /[ぁ-んァ-ヶ一-龠]/;
 
 test('全ての言葉を英語で表示し、モバイル表示を維持する', async ({ page }) => {
-  await page.addInitScript(() => {
-    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / 8;
-  });
+  await page.addInitScript((count) => {
+    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / count;
+  }, words.length);
   for (let i = 0; i < words.length; i++) {
     await page.goto(`/?index=${i}`);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

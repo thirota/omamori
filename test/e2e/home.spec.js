@@ -37,11 +37,11 @@ test('スマートフォンに言葉と出典を表示する', async ({ page }) 
   expect(logoBox.x + logoBox.width / 2).toBeCloseTo(160, 0);
   expect(brandBox.y + brandBox.height).toBeLessThanOrEqual(mainBox.y);
   expect(mainBox.y + mainBox.height).toBeLessThanOrEqual(footerBox.y);
-  await expect(page.getByRole('heading', { name: '頑張りすぎないでください。' })).toBeVisible();
-  await expect(page.getByText('谷川浩司（将棋・十七世名人）')).toBeVisible();
-  const source = page.getByRole('link', { name: '東日本大震災の被災地へ寄せたメッセージ' });
+  await expect(page.getByRole('heading', { name: words[0].ja.text })).toBeVisible();
+  await expect(page.getByText(words[0].ja.author)).toBeVisible();
+  const source = page.getByRole('link', { name: words[0].ja.source });
   await expect(source).toBeVisible();
-  await expect(source).toHaveAttribute('href', 'https://www.kobe-np.co.jp/column/seihei/202206/0015377653.shtml');
+  await expect(source).toHaveAttribute('href', words[0].url);
   const aboutLink = page.getByRole('link', { name: 'このアプリについて' });
   await expect(aboutLink).toBeVisible();
   const aboutLinkBox = await aboutLink.boundingBox();
@@ -98,7 +98,7 @@ test('このアプリについてを表示し、トップページに戻れる',
 
   await page.getByRole('link', { name: 'トップページへ戻る' }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { name: '頑張りすぎないでください。' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: words[0].ja.text })).toBeVisible();
 });
 
 test('全ての言葉を切り替え、出典とモバイル表示を維持する', async ({ page }) => {
@@ -132,9 +132,9 @@ test('全ての言葉を切り替え、出典とモバイル表示を維持す�
 });
 
 test('起動時に全ての言葉を選択できる', async ({ page }) => {
-  await page.addInitScript(() => {
-    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / 8;
-  });
+  await page.addInitScript((count) => {
+    Math.random = () => (Number(new URLSearchParams(location.search).get('index')) + 0.5) / count;
+  }, words.length);
   for (let i = 0; i < words.length; i++) {
     await page.goto(`/?index=${i}`);
     await expect(page.locator('blockquote h1')).toHaveText(words[i].ja.text);
